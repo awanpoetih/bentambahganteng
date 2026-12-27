@@ -73,7 +73,7 @@ footer{text-align:center;padding:30px 16px;font-size:.85rem}footer a{color:var(-
 <div class="hero"><div class="w"><h1>Barber-nya ke rumahmu!</h1><p>Pilih paket dan jadwal, kamu tinggal duduk santai.</p><a class="btn" href="#pesan">Pesan sekarang</a><small>Barber bersertifikat sejak 2016</small></div></div>
 <main class="w" id="pesan"><form id="f" novalidate>
 <h2>Pilih paket</h2><div class="jarak paket"><label class="opt"><input type="radio" name="paket" value="biasa" checked><span>Biasa<small>Harga normal, 1 orang atau lebih</small></span></label><label class="opt"><input type="radio" name="paket" value="keluarga" ><span>Paket Keluarga<small>Min. 3 orang. Dewasa Rp30.000, anak Rp25.000</small></span></label><label class="opt"><input type="radio" name="paket" value="kos" ><span>Paket Teman Kos<small>3–4 orang Rp30.000, 5 orang ke atas Rp28.000 per orang</small></span></label></div><p class="note">Paket berlaku untuk satu lokasi dan satu jadwal. Ongkos jarak dihitung sekali.</p><h2>Jumlah orang dan tambahan</h2><div id="layanan" class="board"></div>
-<h2>Jadwal</h2>
+<h2>Jadwal</h2><p class="note" style="margin-bottom:10px">Jam 16.00–21.00. Khusus Sabtu 08.00–12.00. Melayani Rejoso, Sukomoro, dan Nganjuk Kota.</p>
 <div class="two">
 <label class="f">Tanggal<input type="date" id="tgl"></label>
 <label class="f">Jam<input type="time" id="jam"></label>
@@ -81,8 +81,8 @@ footer{text-align:center;padding:30px 16px;font-size:.85rem}footer a{color:var(-
 <h2>Data dan alamat</h2>
 <label class="f">Nama<input id="nama" maxlength="60" autocomplete="name"></label>
 <label class="f" id="al">Alamat lengkap<textarea id="alamat" maxlength="200" rows="2"></textarea></label>
-<button type="button" id="lok">📍 Bagikan titik lokasi saya</button><div id="lokinfo" aria-live="polite">Tekan saat kamu berada di tempat yang akan didatangi barber.</div>
-<h2>Jarak ke rumahmu</h2><div class="jarak">
+<button type="button" id="lok">📍 Bagikan titik lokasi saya</button><div id="lokinfo" aria-live="polite">Wajib. Tekan saat kamu berada di tempat yang akan didatangi barber.</div>
+<label style="display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:.85rem"><input type="checkbox" id="lokwa"><span>GPS gagal atau pesan untuk tempat lain. Saya kirim titik lokasi lewat WhatsApp.</span></label><h2>Jarak ke rumahmu</h2><div class="jarak">
 <label class="opt"><input type="radio" name="jarak" value="0" data-l="Sampai 3 km" checked><span>Sampai 3 km</span><b>Gratis</b></label>
 <label class="opt"><input type="radio" name="jarak" value="5000" data-l="3 sampai 7 km"><span>3 sampai 7 km</span><b>+Rp5.000</b></label>
 <label class="opt"><input type="radio" name="jarak" value="10000" data-l="Lebih dari 7 km"><span>Lebih dari 7 km</span><b>+Rp10.000</b></label>
@@ -95,8 +95,14 @@ footer{text-align:center;padding:30px 16px;font-size:.85rem}footer a{color:var(-
 <div class="bar"><div class="total"><span>Perkiraan biaya</span><span id="total">Rp0</span></div><div id="hemat"></div><button>Buat pesanan</button></div>
 </form>
 </main>
-<footer>Mau tanya dulu? <a href="https://wa.me/6281333253998" target="_blank" rel="noopener">WA 0813-3325-3998</a><br>© 2026 Ben Tambah Ganteng, Nganjuk</footer>
+<section class="w" id="info" hidden><h2>Info layanan</h2><div id="isiinfo"></div></section>
+<footer><a href="https://wa.me/6281333253998?text=Halo%20Ben%20Tambah%20Ganteng%2C%20saya%20barber%20dan%20berminat%20jadi%20mitra." target="_blank" rel="noopener">Kamu barber? Gabung jadi mitra ›</a><br><br>Mau tanya dulu? <a href="https://wa.me/6281333253998" target="_blank" rel="noopener">WA 0813-3325-3998</a><br>© 2026 Ben Tambah Ganteng, Nganjuk</footer>
 <script>
+// ===== INFO LAYANAN: isi di antara tanda kutip. Yang kosong tidak ditampilkan =====
+const INFO={buka:"16:00",tutup:"21:00",sabtuBuka:"08:00",sabtuTutup:"12:00",
+wilayah:"Rejoso, Sukomoro, dan Nganjuk Kota",bayar:"Tunai atau DANA",
+batal:"Paling lambat 2 jam sebelum jadwal, lewat WhatsApp",alat:"Alat selalu dibersihkan sebelum digunakan"};
+const jamLayanan=tgl=>new Date(tgl+"T00:00").getDay()===6?[INFO.sabtuBuka,INFO.sabtuTutup]:[INFO.buka,INFO.tutup];
 // ===== UBAH HARGA DI SINI =====
 const NOMOR_WA = "6281333253998";
 const LAYANAN = {dewasa:["Potong rambut dewasa",35000],anak:["Potong rambut anak",30000],kumis:["Cukur kumis dan jenggot",10000],keramas:["Keramas",10000]};
@@ -134,6 +140,9 @@ $("layanan").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const k=b.dataset.k;q[k]=Math.max(0,Math.min(15,q[k]+ +b.dataset.d));segar();
 });
+const baris=[["Jam buka",INFO.buka+" – "+INFO.tutup],["Khusus Sabtu",INFO.sabtuBuka+" – "+INFO.sabtuTutup],["Wilayah layanan",INFO.wilayah],["Pembayaran",INFO.bayar],["Batal / ganti jadwal",INFO.batal],["Kebersihan alat",INFO.alat]].filter(x=>x[1]);
+for(const [a,b] of baris){const p=document.createElement("p"),t=document.createElement("b");t.textContent=a+": ";p.append(t,b);document.getElementById("isiinfo").append(p);}
+document.getElementById("info").hidden=!baris.length;
 const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$("tgl").min=d.toISOString().slice(0,10);
 $("f").addEventListener("input",segar);
 $("f").addEventListener("change",segar);
@@ -201,18 +210,20 @@ $("f").addEventListener("submit",e=>{
   else if(orang()<p.min)salah=`${p.nama} minimal ${p.min} orang.`;
   else if(!tgl||!jam)salah="Isi tanggal dan jam.";
   else if(new Date(tgl+"T"+jam)<new Date())salah="Jadwal sudah lewat. Pilih waktu lain.";
+  else if(jam<jamLayanan(tgl)[0]||jam>jamLayanan(tgl)[1])salah=`Jam layanan hari itu ${jamLayanan(tgl)[0]} sampai ${jamLayanan(tgl)[1]}.`;
   else if(!nama)salah="Isi namamu.";
   else if(!alamat)salah="Isi alamat lengkap.";
+  else if(!lokasi&&!$("lokwa").checked)salah="Bagikan titik lokasi dulu, atau centang kirim lewat WhatsApp.";
   $("msg").textContent=salah;$("hasil").textContent="";
   if(salah){$("msg").scrollIntoView({block:"center"});return;}
   const rinci=Object.entries(LAYANAN).filter(([k])=>q[k]).map(([k,[n]])=>`${n} x${q[k]}`).join(", ");
   const {total,hemat}=hitung();
-  const teks=`Halo Ben Tambah Ganteng, saya mau pesan.\nNama: ${nama}\nPaket: ${p.nama}\nLayanan: ${rinci}${model===null?"":"\\nModel rambut: "+MODEL[model][0]}\nAlamat: ${alamat}${lokasi?"\\nTitik lokasi: "+lokasi:""}\nJarak: ${jarak().dataset.l}\nJadwal: ${tgl.split("-").reverse().join("-")} jam ${jam}\nPerkiraan biaya: ${rp(total)}${hemat?` (hemat ${rp(hemat)})`:""}`;
+  const teks=`Halo Ben Tambah Ganteng, saya mau pesan.\nNama: ${nama}\nPaket: ${p.nama}\nLayanan: ${rinci}${model===null?"":"\nModel rambut: "+MODEL[model][0]}\nAlamat: ${alamat}${$("lokwa").checked?"\nTitik lokasi: akan saya kirim lewat WhatsApp":"\nTitik lokasi: "+lokasi}\nJarak: ${jarak().dataset.l}\nJadwal: ${tgl.split("-").reverse().join("-")} jam ${jam}\nPerkiraan biaya: ${rp(total)}${hemat?` (hemat ${rp(hemat)})`:""}`;
   const pre=document.createElement("pre");pre.textContent=teks;
   const a=document.createElement("a");a.className="wa";a.target="_blank";a.rel="noopener";
   a.href="https://wa.me/"+NOMOR_WA+"?text="+encodeURIComponent(teks);a.textContent="Kirim lewat WhatsApp";
   $("hasil").append(pre,a);
-  const t=document.createElement("p");t.textContent="Jadwal baru pasti setelah dibalas lewat WhatsApp.";$("hasil").append(t);
+  const t=document.createElement("p");t.textContent="Pesanan berlaku setelah kamu membalas konfirmasi dari kami di WhatsApp. Barber berangkat setelah konfirmasi dan titik lokasi diterima.";$("hasil").append(t);
   a.scrollIntoView({block:"center"});
 });
 </script>
