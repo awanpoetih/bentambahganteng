@@ -73,7 +73,7 @@ footer{text-align:center;padding:30px 16px;font-size:.85rem}footer a{color:var(-
 <div class="hero"><div class="w"><h1>Barber-nya ke rumahmu!</h1><p>Pilih paket dan jadwal, kamu tinggal duduk santai.</p><a class="btn" href="#pesan">Pesan sekarang</a><small>Barber bersertifikat sejak 2016</small></div></div>
 <main class="w" id="pesan"><form id="f" novalidate>
 <h2>Pilih paket</h2><div class="jarak paket"><label class="opt"><input type="radio" name="paket" value="biasa" checked><span>Biasa<small>Harga normal, 1 orang atau lebih</small></span></label><label class="opt"><input type="radio" name="paket" value="keluarga" ><span>Paket Keluarga<small>Min. 3 orang. Dewasa Rp30.000, anak Rp25.000</small></span></label><label class="opt"><input type="radio" name="paket" value="kos" ><span>Paket Teman Kos<small>3–4 orang Rp30.000, 5 orang ke atas Rp28.000 per orang</small></span></label></div><p class="note">Paket berlaku untuk satu lokasi dan satu jadwal. Ongkos jarak dihitung sekali.</p><h2>Jumlah orang dan tambahan</h2><div id="layanan" class="board"></div>
-<h2>Jadwal</h2><p class="note" style="margin-bottom:10px">Jam 16.00–21.00. Khusus Sabtu 08.00–12.00. Melayani Rejoso, Sukomoro, dan Nganjuk Kota.</p>
+<h2>Jadwal</h2><p class="note" style="margin-bottom:10px">Jam 16.00–21.00. Khusus Sabtu 08.00–12.00. Melayani Rejoso, Sukomoro, Bagor, dan Nganjuk Kota.</p>
 <div class="two">
 <label class="f">Tanggal<input type="date" id="tgl"></label>
 <label class="f">Jam<input type="time" id="jam"></label>
@@ -100,7 +100,7 @@ footer{text-align:center;padding:30px 16px;font-size:.85rem}footer a{color:var(-
 <script>
 // ===== INFO LAYANAN: isi di antara tanda kutip. Yang kosong tidak ditampilkan =====
 const INFO={buka:"16:00",tutup:"21:00",sabtuBuka:"08:00",sabtuTutup:"12:00",
-wilayah:"Rejoso, Sukomoro, dan Nganjuk Kota",bayar:"Tunai atau DANA",
+wilayah:"Rejoso, Sukomoro, Bagor, dan Nganjuk Kota",bayar:"Tunai atau DANA",
 batal:"Paling lambat 2 jam sebelum jadwal, lewat WhatsApp",alat:"Alat selalu dibersihkan sebelum digunakan"};
 const jamLayanan=tgl=>new Date(tgl+"T00:00").getDay()===6?[INFO.sabtuBuka,INFO.sabtuTutup]:[INFO.buka,INFO.tutup];
 // ===== UBAH HARGA DI SINI =====
